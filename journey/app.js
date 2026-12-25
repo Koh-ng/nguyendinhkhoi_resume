@@ -137,10 +137,11 @@ function resize() {
   const was = step, wide = W;
   W = root.clientWidth; HGT = innerHeight; step = track.firstElementChild.offsetHeight; screen = track.lastElementChild.offsetHeight;
   const tall = W / HGT < 1, short = !tall && HGT < 520, card = $('.stop'), left = tall ? 0 : (card.offsetLeft + card.offsetWidth) / W, foot = (line.offsetHeight + 22) / HGT, head = $('#bar').offsetHeight / HGT;
-  const sheet = tall ? Math.max(...pages.slice(1).map(el => el.offsetHeight)) / HGT + foot : 0, introEnd = (pages[0].offsetTop + pages[0].offsetHeight) / HGT;
+  const intro = pages[0], words = tall ? null : ['h1', '.lead', '.row > :last-child'].map(q => intro.querySelector(q)).filter(el => el.offsetWidth).map(el => [(intro.offsetLeft + el.offsetLeft + el.scrollWidth + 14) / W, (intro.offsetTop + el.offsetTop + el.offsetHeight + 10) / HGT]);
+  const sheet = tall ? Math.max(...pages.slice(1).map(el => el.offsetHeight)) / HGT + foot : 0, introEnd = (intro.offsetTop + intro.offsetHeight) / HGT;
   world?.layout(W, HGT, {
     one: tall ? [0, head + .04, 1, 1 - Math.min(sheet, .6)] : [left + .015, head + .025, .985, 1 - foot - .015],
-    all: tall ? [.03, introEnd + .03, .97, 1 - foot] : [short ? .44 : .03, short ? head : .2, .97, 1 - foot - .01],
+    all: tall ? [.03, introEnd + .03, .97, 1 - foot] : [.03, short ? head : .16, .97, 1 - foot - .015], words,
     end: [.05, head, .95, tall ? .56 : .66],
   });
   if (was && (was !== step || wide !== W)) { // a phone that hides its address bar changes neither, so nothing moves there

@@ -43,11 +43,17 @@ export function makeWorld(canvas) {
 
   // ---------- where the camera wants to be ----------
   const extent = { side: 11.4, up: 10.2, down: 6.6 }, tops = [10.4, 10.6, 12.2, 12.8, 10.6]; // an island on screen, in world units; tops: how high each one reaches
-  function frameAll(box) { // fit every island into box: [left, top, right, bottom] as parts of the screen
-    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    places.forEach(p => { const x = p.dot(RIGHT), y = p.dot(AWAY) * Math.sin(EL); x0 = Math.min(x0, x - extent.side); x1 = Math.max(x1, x + extent.side); y0 = Math.min(y0, y - extent.down); y1 = Math.max(y1, y + extent.up); });
-    const aspect = stage.w / stage.h, units = Math.max((y1 - y0) / (box[3] - box[1]), (x1 - x0) / (box[2] - box[0]) / aspect);
-    return { at: new Vector3().addScaledVector(RIGHT, (x0 + x1) / 2).addScaledVector(AWAY, (y0 + y1) / 2 / Math.sin(EL)), units, sx: (box[0] + box[2]) / 2, sy: (box[1] + box[3]) / 2 };
+  // Fit every island into box: [left, top, right, bottom] as parts of the screen. words holds the [right, bottom] of each piece of
+  // text at the top left: the route then sits in the lower right corner of the box, and shrinks until no island is behind a word.
+  function frameAll([left, top, right, bottom], words) {
+    const spots = places.map(p => [p.dot(RIGHT), p.dot(AWAY) * Math.sin(EL)]), xs = spots.map(q => q[0]), ys = spots.map(q => q[1]);
+    const x0 = Math.min(...xs) - extent.side, x1 = Math.max(...xs) + extent.side, y0 = Math.min(...ys) - extent.down, y1 = Math.max(...ys) + extent.up, x = (x0 + x1) / 2, y = (y0 + y1) / 2;
+    const aspect = stage.w / stage.h, at = new Vector3().addScaledVector(RIGHT, x).addScaledVector(AWAY, y / Math.sin(EL));
+    for (;; top += .015) {
+      const units = Math.max((y1 - y0) / (bottom - top), (x1 - x0) / (right - left) / aspect), sx = words ? right - (x1 - x) / units / aspect : (left + right) / 2, sy = words ? bottom - (y - y0) / units : (top + bottom) / 2;
+      const hidden = words?.some(([r, b]) => spots.some(([a, c], i) => sx + (a - extent.side - x) / units / aspect < r && sy - (c + tops[i] - y) / units < b));
+      if (!hidden || top > bottom - .3) return { at, units, sx, sy };
+    }
   }
   function frameOne(i, box) {
     const aspect = stage.w / stage.h, units = Math.max((tops[i] + extent.down) * 1.04 / (box[3] - box[1]), extent.side * 2.02 / (box[2] - box[0]) / aspect);
@@ -57,7 +63,7 @@ export function makeWorld(canvas) {
   function layout(w, h, boxes) {
     stage.size(w, h);
     const t = w / h < 1; if (t !== tall || !route.children.length) { tall = t; places = PLACES[t ? 'tall' : 'wide']; islands.forEach((g, i) => g.position.copy(places[i])); paintRoute(); }
-    view = [frameAll(boxes.all), ...STOPS.map((_, i) => frameOne(i, boxes.one)), frameAll(boxes.end || boxes.all)];
+    view = [frameAll(boxes.all, boxes.words), ...STOPS.map((_, i) => frameOne(i, boxes.one)), frameAll(boxes.end || boxes.all)];
   }
 
   function build(i) {

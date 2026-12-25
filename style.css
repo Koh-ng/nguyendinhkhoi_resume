@@ -43,7 +43,7 @@ html.three { overflow-anchor: none; } /* journey/app.js keeps the reader's place
 .three.start #bar .name { visibility: hidden; } /* the big name is right below it */
 
 /* ---------- 3. The journey ---------- */
-.page h1 { font-size: clamp(50px, 8.4vw, 124px); line-height: .9; margin-left: -.04em; white-space: nowrap; }
+.page h1 { font-size: clamp(50px, min(8.4vw, 15.5vh), 124px); line-height: .9; margin-left: -.04em; white-space: nowrap; }
 .role { font-size: clamp(20px, 2vw, 28px); font-weight: 700; font-stretch: 106%; margin-top: .7em; line-height: 1.2; }
 .intro .lead { font-size: clamp(17px, 1.35vw, 20px); line-height: 1.45; max-width: 25em; margin-top: .55em; text-wrap: pretty; }
 .intro .row { margin-top: 22px; }
