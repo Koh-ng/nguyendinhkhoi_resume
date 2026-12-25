@@ -70,7 +70,12 @@ function play(on) {
 }
 function open(spot) { // -1 closes
   live = spot; const at = Math.round(target) - 1;
-  factButtons.concat(pins).forEach(b => { const on = +b.dataset.stop === at && +b.dataset.spot === spot; b.classList.toggle('live', on); if (b.hasAttribute('aria-expanded')) { b.setAttribute('aria-expanded', on); b.nextElementSibling.classList.toggle('open', on); } });
+  factButtons.concat(pins).forEach(b => { const on = +b.dataset.stop === at && +b.dataset.spot === spot; b.classList.toggle('live', on); if (b.hasAttribute('aria-expanded')) { b.setAttribute('aria-expanded', on); b.nextElementSibling.classList.toggle('open', on); if (on) setTimeout(reveal, still ? 0 : 340, b); } });
+}
+// On a low screen the card is taller than its room: bring the words that have just opened into it.
+function reveal(b) {
+  const card = b.closest('.stop'), row = b.parentElement, short = row.offsetTop + row.offsetHeight - card.clientHeight;
+  if (b.classList.contains('live') && short > card.scrollTop) card.scrollTo({ top: Math.min(short, row.offsetTop), behavior: still ? 'auto' : 'smooth' });
 }
 const toggle = b => { play(false); open(live === +b.dataset.spot ? -1 : +b.dataset.spot); };
 function showPage(k) {
