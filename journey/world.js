@@ -28,7 +28,8 @@ export function makeWorld(canvas) {
   const me = traveller(), rides = [plane(), plane(), balloon(), tiger3d()]; // rides[i] goes from stop i + 1 to i + 2
   scene.add(me, ...rides); rides.forEach(r => { r.visible = false; });
   let places = PLACES.wide, tall = false, route = new Group(), view = null, yaw = 0, heading = 0;
-  const spotEye = new Vector3(), eye = { at: new Vector3(), units: 60, sx: .5, sy: .5 }, tmp = new Vector3(), tmp2 = new Vector3();
+  let near = .42; // how much a press on a thing brings it closer
+  const spotEye = new Vector3(), eye = { at: new Vector3(), units: 60, sx: .5, sy: .5 }, tmp = new Vector3(), tmp2 = new Vector3(), tmp3 = new Vector3();
 
   // ---------- floor: dashes between islands ----------
   function paintRoute() {
@@ -63,7 +64,7 @@ export function makeWorld(canvas) {
   function layout(w, h, boxes) {
     stage.size(w, h);
     const t = w / h < 1; if (t !== tall || !route.children.length) { tall = t; places = PLACES[t ? 'tall' : 'wide']; islands.forEach((g, i) => g.position.copy(places[i])); paintRoute(); }
-    view = [frameAll(boxes.all, boxes.words), ...STOPS.map((_, i) => frameOne(i, boxes.one)), frameAll(boxes.end || boxes.all)];
+    view = [frameAll(boxes.all, boxes.words), ...STOPS.map((_, i) => frameOne(i, boxes.one[0].length ? boxes.one[i] : boxes.one)), frameAll(boxes.end || boxes.all)]; // boxes.one: one box for every stop, or a box each
   }
 
   function build(i) {
@@ -72,8 +73,19 @@ export function makeWorld(canvas) {
     year.rotation.set(-Math.PI / 2, 0, Math.PI / 2); year.position.set(10.7, .03, -.4); islands[i].add(year);
   }
 
+  // ---------- where Khoi stands ----------
+  // A thing on the island can have a place for him: act = [x, y, z, which way he looks, pose]. When it is pressed he hops over, and back again afterwards.
+  let joined = 0, joint = null;
+  function join(i, act, dt) {
+    if (act && (!joined || joint.act === act)) { joint = { i, act }; joined = Math.min(1, joined + dt * 1.6); } else joined = Math.max(0, joined - dt * 1.9);
+  }
+  function stand(i, out) {
+    out.set(built[i].stand[0], TOP, built[i].stand[1]);
+    if (joined > 0 && joint.i === i) { const k = smooth(0, 1, joined), far = out.distanceTo(tmp3.set(...joint.act)); out.lerp(tmp3, k).y += Math.sin(k * Math.PI) * Math.min(2, far * .35); }
+    return out.add(places[i]);
+  }
+
   // ---------- a trip from stop i to i + 1, f from 0 to 1 ----------
-  const stand = (i, out) => out.set(built[i].stand[0], TOP, built[i].stand[1]).add(places[i]);
   function trip(i, f, t, dt, back) {
     const a = stand(i, new Vector3()), b = stand(i + 1, new Vector3()), ride = rides[i], u = smooth(.12, .88, f), cat = i === 3, air = i === 2;
     const peak = cat ? 6 : air ? 8 : 9.5, at = tmp.lerpVectors(a, b, u);
@@ -107,17 +119,17 @@ export function makeWorld(canvas) {
   function frame({ p, back, t, dt, live, zoom, spin, cheer }) {
     if (!view || !built[0]) return;
     const i = clamp(Math.floor(p), 0, 5), f = clamp(p - i), a = view[i], b = view[i + 1], e = smooth(0, 1, f), here = clamp(Math.round(p), 1, N) - 1;
-    rides.forEach(r => { r.visible = false; });
+    rides.forEach(r => { r.visible = false; }); join(here, live >= 0 && built[here]?.spots[live]?.act, dt);
     let at = null;
     if (i >= 1 && i < N && f > .001 && built[i]) at = trip(i - 1, f, t, dt, back);
-    else { const s = built[here] || built[0]; stand(built[here] ? here : 0, me.position); me.visible = true; me.userData.wear(built[here] ? here : 0); me.scale.setScalar(1.15); heading = turnTo(heading, s.face, dt * 6); me.rotation.set(0, heading, 0); me.userData.pose(cheer ? 'cheer' : 'stand', t); }
+    else { const s = built[here] || built[0]; stand(built[here] ? here : 0, me.position); me.visible = true; me.userData.wear(built[here] ? here : 0); me.scale.setScalar(1.15); const act = joined > .85 && joint.i === here ? joint.act : [0, 0, 0, s.face, 'stand']; heading = turnTo(heading, act[3], dt * 7); me.rotation.set(0, heading, 0); me.userData.pose(cheer ? 'cheer' : act[4], t); }
 
     // camera: ease between two views, pull back in the middle of a trip, lean towards the ride
     eye.at.lerpVectors(a.at, b.at, e); eye.units = mix(a.units, b.units, e); eye.sx = mix(a.sx, b.sx, e); eye.sy = mix(a.sy, b.sy, e);
     if (at) { const m = Math.sin(f * Math.PI); eye.units *= 1 + m * (tall ? .3 : .42); eye.at.lerp(at, m * .35); eye.sx = mix(eye.sx, .5, m * .8); eye.sy = mix(eye.sy, .5, m * .8); }
     if (zoom > .001 && built[here]) {
-      if (live >= 0) { const s = built[here].spots[live], q = s.focus; q ? tmp.set(q[0], q[1] + TOP, q[2]) : tmp.copy(s.at).setY(s.at.y - 1.6); tmp.add(places[here]); spotEye.lengthSq() && zoom > .05 ? spotEye.lerp(tmp, clamp(dt * 7)) : spotEye.copy(tmp); }
-      eye.at.lerp(spotEye, zoom); eye.units *= 1 - zoom * .42;
+      if (live >= 0) { const s = built[here].spots[live], q = s.focus; near = mix(near, s.near || .42, clamp(zoom < .05 ? 1 : dt * 5)); q ? tmp.set(q[0], q[1] + TOP, q[2]) : tmp.copy(s.at).setY(s.at.y - 1.6); tmp.add(places[here]); spotEye.lengthSq() && zoom > .05 ? spotEye.lerp(tmp, clamp(dt * 7)) : spotEye.copy(tmp); }
+      eye.at.lerp(spotEye, zoom); eye.units *= 1 - zoom * near;
     } else spotEye.set(0, 0, 0);
     yaw = spin;
     stage.aim(eye.at, eye.units, AZ + yaw, EL, eye.sx, eye.sy);

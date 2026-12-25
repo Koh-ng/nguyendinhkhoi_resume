@@ -5,7 +5,7 @@ import { H, TOP, base, belt, block, cheer, crowd, hop, place, riders, sign } fro
 
 const hoopGeo = new TorusGeometry(1, .035, 6, 40);
 
-/* 3. Prudential, trainee years: raw cubes, a quality gate, silos, sorted shelves, one big screen. */
+/* 3. Prudential, trainee years: raw cubes, a quality gate, silos, sorted shelves, one big screen, five roles on a signpost. */
 export function analytics() {
   const g = new Group(), k = new Kit();
   base(k, '#f3f5fa', '#aebfe0');
@@ -58,7 +58,15 @@ export function analytics() {
   g.add(load);
   const lamp = orb(.16, C.leaf); lamp.position.set(-3.2, TOP + 2.45, 6.1); g.add(lamp);
 
-  const spots = [place(4.7, 4.5, -2.2), place(-1.1, 3.8, 1.1), place(4.9, 1.9, 1.7)];
+  // five roles, one signpost
+  const post = [2, .9]; g.add(make(q => q.cyl(post[0], TOP, post[1], .5, .16, C.stone2, { seg: 24 }).cyl(post[0], TOP, post[1], .07, 3.65, C.night, { seg: 12, ao: 0 }).ball(post[0], TOP + 3.7, post[1], .13, C.gold, { seg: 12 })));
+  const arrows = [['Warehouse', C.blue, C.white], ['BI', C.teal, C.white], ['Science', C.red, C.white], ['Business', C.yellow, C.ink], ['Analysis', C.night, C.white]].map(([text, c, ink], i) => {
+    const o = new Group(), s = i % 2 ? -1 : 1; o.position.set(post[0], TOP + 3.28 - i * .47, post[1]); o.userData.home = Math.PI / 4 + s * .16 - .06; g.add(o);
+    o.add(make(q => q.cut([[-.62 * s, -.2], [1.02 * s, -.2], [1.28 * s, 0], [1.02 * s, .2], [-.62 * s, .2]], .09, c, [0, 0, .09])));
+    const d = decal(1.6, .4, p => p.text(text, .8, .215, .29, ink, { weight: 750 }), { px: 190 }); d.position.set(.24 * s, 0, .15); o.add(d); return o;
+  });
+
+  const spots = [place(4.7, 4.5, -2.2), place(-1.1, 3.8, 1.1), place(4.9, 1.9, 1.7), place(post[0], 4.3, post[1], { focus: [post[0] + .3, 2.1, post[1] + .3], near: .56 })];
   return {
     group: g, spots, stand: [5.6, 5.1], face: .8,
     tick(t, dt, live) {
@@ -68,6 +76,7 @@ export function analytics() {
       for (let i = 0; i < 100; i++) { const c = i % 10, r = i / 10 | 0, w = Math.max(0, Math.sin(t * 2.4 - (c + r) * .42)) * spots[1].pop; S.makeRotationY(w * Math.PI); M.makeTranslation(-1.305 + c * .29, .5 + r * .29, .02 + w * .3).multiply(S); tiles.setMatrixAt(i, M); }
       tiles.instanceMatrix.needsUpdate = true;
       cheer(people, t, spots[2].pop); load.userData.tick(t);
+      arrows.forEach((o, i) => { o.rotation.y = o.userData.home + Math.sin(t * 3 - i * .7) * (.03 + .16 * spots[3].pop); o.scale.setScalar(1 + spots[3].pop * (.12 + .1 * Math.max(0, Math.sin(t * 4 - i * 1.1)))); });
     },
   };
 }

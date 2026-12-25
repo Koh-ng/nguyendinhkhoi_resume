@@ -1,8 +1,8 @@
 import { Group, Shape } from '../three.slim.js';
 import { C, Kit, decal, make } from '../kit.js';
-import { H, TOP, base, hop, prop, sign, spot, star } from './parts.js';
+import { H, TAU, TOP, base, hop, place, prop, sign, spot, star } from './parts.js';
 
-/* 2. Singapore: the bay, the towers with the boat on top, supertrees, the campus. */
+/* 2. Singapore: the bay, the towers with the boat on top, supertrees, the campus with a party on its roof. */
 export function campus() {
   const g = new Group(), k = new Kit();
   base(k, '#f4ecd9', '#d3c6a4');
@@ -33,7 +33,17 @@ export function campus() {
         .windows('z', 0, 1.15, 2.16, 5.3, 1.5, 9, 2, .44, .5, C.glass2).windows('x', 2.81, 1.15, 0, 4, 1.5, 7, 2, .42, .5, C.glass2)
         .box(0, .82, 0, 5.8, .14, 4.5, C.red, { r: .04 });
       for (const x of [-2.4, -1.2, 0, 1.2, 2.4]) k.box(x, 0, 2.02, .16, .9, .16, C.white); for (const z of [-1.8, -.6, .6, 1.8]) k.box(2.66, 0, z, .16, .9, .16, C.white);
-      [[-2, -.9], [-1, .9], [.6, -.3], [1.9, 1], [1.7, -1.2]].forEach(([x, z], i) => k.gem(x, 3.6, z, .34, i % 2 ? C.leaf : C.lime, { turn: i }));
+      // the roof on International Student Night: a dance floor under strings of lanterns
+      k.gem(2.2, 3.6, 1.5, .34, C.leaf).gem(1.7, 3.56, 1.62, .24, C.lime, { turn: 1 }).cyl(-.1, 3.5, 0, 1.82, .07, C.orange, { seg: 40 }).cyl(-.1, 3.5, 0, 1.6, .09, '#ffb36b', { seg: 40 });
+      const poles = [[-2.45, 1.8], [-2.45, -1.8], [2.45, -1.8]], glow = [C.red, C.yellow, C.teal, C.coral];
+      poles.forEach(([x, z]) => k.cyl(x, 3.5, z, .055, 2.75, C.night, { seg: 10, ao: 0 }).ball(x, 6.28, z, .1, C.gold, { seg: 10 }));
+      k.box(0, 5.3, -1.8, 4.85, .82, .07, C.plum, { r: .03 });
+      [[0, 1, 4], [1, 2, 5]].forEach(([a, b, n]) => {
+        const at = u => [poles[a][0] + (poles[b][0] - poles[a][0]) * u, 6.2 - Math.sin(u * Math.PI) * (a ? .02 : .5), poles[a][1] + (poles[b][1] - poles[a][1]) * u];
+        k.tube([0, .25, .5, .75, 1].map(at), .02, C.ink, { seg: 16 });
+        if (!a) for (let i = 1; i < n; i++) { const [x, y, z] = at(i / n); k.ball(x, y - .3, z, .2, glow[i % 4], { sy: 1.15, seg: 14 }).cyl(x, y - .1, z, .08, .06, C.gold, { seg: 10 }).cyl(x, y - .58, z, .07, .06, C.gold, { seg: 10 }); }
+        else for (let i = 0; i < 9; i++) { const [x, y, z] = at((i + .5) / 9); k.cut([[-.19, 0], [.19, 0], [0, -.34]], .02, glow[i % 4], [x, y + .28, z]); }
+      });
     });
     // jetty and a second, moored sampan
     k.box(4.9, .1, .35, 1.1, .16, 1.9, C.wood, { r: .03 }); for (const [x, z] of [[4.45, -.4], [5.35, -.4]]) k.cyl(x, 0, z, .07, .7, C.bark, { seg: 8 });
@@ -60,15 +70,22 @@ export function campus() {
     .cut(star(12, .46, .37), .12, c, [x, .95, z]).cyl(x, .89, z + .02, .27, .14, C.gold, { seg: 24, rx: H }).cut(star(5, .17, .08), .2, C.white, [x, .95, z]))));
   g.add(k.mesh());
 
+  // five dancers in conical hats go round in a circle
+  sign(g, 4.7, .74, -5, TOP + 5.71, 3.85, 0, p => p.text('International Student Night', 2.35, .39, .38, C.white, { weight: 800, max: 4.4 }), { px: 170 });
+  const dancers = [C.coral, C.yellow, C.teal, C.pink, C.sky].map((c, i) => { const m = make(q => q.person(0, 0, 0, { top: c, legs: i % 2 ? c : C.white, long: true, skirt: i % 2 > 0, arms: 2 }).cone(0, 1.17, 0, .38, .28, '#f0d9a2', { seg: 22 })); g.add(m); return m; });
+
   const junk = new Group(); g.add(junk);
   junk.add(make(q => q.cut([[-.95, .5], [-.7, 0], [.7, 0], [1.05, .62]], .62, C.red).box(0, .42, 0, 1.6, .06, .6, C.wood).box(-.2, .46, 0, .7, .36, .46, C.white, { r: .04 }).box(-.2, .82, 0, .86, .08, .56, C.leaf, { r: .03 })));
-  const spots = [spot(cap, 1.6), spot(medal, 2.1), spot(bows, 2)];
+  const roof = [-5.1, TOP + 3.58, 5.6], spots = [spot(cap, 1.6), spot(medal, 2.1), spot(bows, 2), place(roof[0], 5.75, roof[2], { act: [...roof, Math.PI / 4, 'cheer'], low: TOP + 5.75, lift: 1.5, focus: [roof[0], 4.3, roof[2]] })];
+  let turn = 0;
   return {
     group: g, spots, stand: [5, 5.4], face: .7,
     tick(t, dt, live) {
       spots.forEach((s, i) => hop(s, t, dt, live === i));
       const a = t * .16; junk.position.set(.2 + Math.cos(a) * 3.9, TOP + .16 + Math.sin(t * 2) * .02, -1.5 + Math.sin(a) * .95); junk.rotation.y = -a - H + Math.PI; junk.rotation.z = Math.sin(t * 1.7) * .04;
       waves.position.x = .6 + Math.sin(t * .7) * .12;
+      const fun = spots[3].pop; turn += dt * (.5 + fun * .7);
+      dancers.forEach((m, i) => { const q = turn + i / 5 * TAU; m.position.set(roof[0] + Math.cos(q) * 1.28, roof[1] + Math.abs(Math.sin(t * 4.6 + i * 1.25)) * (.07 + fun * .2), roof[2] + Math.sin(q) * 1.28); m.rotation.y = H - q + Math.sin(t * 2.3) * .5; m.rotation.z = Math.sin(t * 4.6 + i) * .08; });
     },
   };
 }

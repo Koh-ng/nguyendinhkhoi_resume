@@ -1,21 +1,23 @@
-// What each stop says. Order matters: it is the order of the route.
+// What each stop says. Order matters: it is the order of the route, and fact 1 belongs to spot 1 in the scene.
 export const STOPS = [
   {
-    id: 'school', scene: 'school', year: '2015', painted: '2015', short: 'Đinh Thiện Lý', floor: '#ffe09a',
-    dates: 'Aug 2015 – May 2020', title: 'Đinh Thiện Lý School', role: 'Secondary and high school, Ho Chi Minh City',
+    id: 'school', scene: 'school', year: '2013', painted: '2013', short: 'Đinh Thiện Lý', floor: '#ffe09a',
+    dates: 'Aug 2013 – May 2020', title: 'Đinh Thiện Lý School', role: 'Secondary and high school, Ho Chi Minh City',
     facts: [
-      ['Physics olympiad, gold twice', 'Gold medals in the 2017–18 and 2018–19 school years.'],
-      ['Top five of the class of 2020', 'Finished among the five best graduates of the year.'],
+      ['Physics olympiad, gold twice', 'Gold at the city’s “30 April” olympiad in 2018 and 2019, and two prizes in the city physics contest.'],
+      ['Top five of the class of 2020', 'Finished among the five best graduates of the year, with a grade of 9.3 out of 10.'],
       ['Scholarship, 2017 to 2020', 'Kept the academic scholarship every year from 2017 to graduation.'],
+      ['Water rockets and a summer camp', 'In 2018: entered the Vietnam Water Rocket Competition, and led a team at a bilingual camp, teaching Vietnamese to Taiwanese-Vietnamese teenagers.'],
     ],
   },
   {
     id: 'campus', scene: 'campus', year: '2020', painted: '2020', short: 'University of London', floor: '#aee3d6',
     dates: 'Aug 2020 – May 2023', title: 'University of London', role: 'BSc (Hons) Data Science and Business Analytics, at SIM Global Education',
     facts: [
-      ['First Class Honours', 'The highest class for a University of London bachelor’s degree.'],
+      ['First Class Honours', 'The highest class for a University of London bachelor’s degree. 11 of 12 units at First Class.'],
       ['SIM Silver Award', 'For top students in the graduating cohort.'],
-      ['Commendation Award, 2021 and 2022', 'For academic achievement, two years in a row.'],
+      ['Commendation Award, twice', 'For academic achievement, in 2021 and 2022.'],
+      ['International Student Night', 'Performed for SIM’s Vietnamese community, and led its training every two weeks.'],
     ],
   },
   {
@@ -25,6 +27,7 @@ export const STOPS = [
       ['A BI system that runs 3x faster', 'Led the data model redesign and the pipeline optimization behind it.'],
       ['100+ standard metrics', 'For compensation design, performance tracking and win/loss analysis.'],
       ['Dashboards for 200+ people', 'Self-service analytics on top of the warehouse and data marts.'],
+      ['Five roles on one data team', 'Data warehouse engineer, BI analyst, data scientist, data business partner and data analyst, in two and a half years.'],
     ],
   },
   {
@@ -34,6 +37,7 @@ export const STOPS = [
       ['An early warning model', 'Flags high-risk cases with 74.5% precision and 75.6% recall, and cuts manual review by more than half.'],
       ['Churn models, run monthly', 'Automated monthly pipelines, with monitoring on every model.'],
       ['A GenAI knowledge hub', 'Answers business questions over product, underwriting and claims data. Python, FastAPI, OpenAI API, Docker.'],
+      ['Workshops and AI training', 'Ran the data workshops of 2024, 2025 and 2026, trained 200+ colleagues in AI and A/B testing, and joined regional AI forums as an AI Ambassador.'],
     ],
   },
   {

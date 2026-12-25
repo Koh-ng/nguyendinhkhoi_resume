@@ -18,6 +18,7 @@ export const spot = (obj, lift, extra = {}) => ({ obj, at: new Vector3(obj.posit
 export const place = (x, y, z, extra = {}) => ({ at: new Vector3(x, TOP + y, z), pop: 0, ...extra });
 export function hop(s, t, dt, live) {
   s.pop += ((live ? 1 : 0) - s.pop) * Math.min(1, dt * 8);
+  if (s.lift) s.at.y = s.low + s.pop * s.lift; // the button makes room for Khoi's head
   if (!s.obj) return;
   if (live) s.turn += dt * 1.1 * s.spin; else { const home = Math.round(s.turn / TAU) * TAU; s.turn += (home - s.turn) * Math.min(1, dt * 6); }
   s.obj.scale.setScalar(1 + s.pop * (.2 + Math.sin(t * 5) * .03)); s.obj.rotation.y = s.face + s.turn;
@@ -50,3 +51,12 @@ export const crowd = (g, spots, seed = 1) => [0, 1, 2].map(n => {
   m.position.y = TOP; g.add(m); return m;
 });
 export const cheer = (ms, t, on) => ms.forEach((m, i) => { m.position.y = TOP + (on * Math.abs(Math.sin(t * 5 + i * 1.1)) * .28); });
+
+// A speech bubble that looks at the reader. side: where its tail hangs, -1 left or 1 right.
+export function bubble(g, w, h, color, draw, side = -1) {
+  const d = decal(w, h + .35, p => {
+    const { x, u } = p, a = side < 0 ? w * .24 : w * .76; p.rect(.04, .04, w - .08, h - .08, color, Math.min(.34, h * .36));
+    x.beginPath(); x.moveTo((a - .18) * u, (h - .1) * u); x.lineTo((a + side * .12) * u, (h + .3) * u); x.lineTo((a + .2) * u, (h - .1) * u); x.fill(); draw(p, w, h);
+  }, { lit: false, px: 140 });
+  d.rotation.y = Math.PI / 4; d.renderOrder = 3; g.add(d); return d;
+}

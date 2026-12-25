@@ -138,9 +138,9 @@ function resize() {
   W = root.clientWidth; HGT = innerHeight; step = track.firstElementChild.offsetHeight; screen = track.lastElementChild.offsetHeight;
   const tall = W / HGT < 1, short = !tall && HGT < 520, card = $('.stop'), left = tall ? 0 : (card.offsetLeft + card.offsetWidth) / W, foot = (line.offsetHeight + 22) / HGT, head = $('#bar').offsetHeight / HGT;
   const intro = pages[0], words = tall ? null : ['h1', '.lead', '.row > :last-child'].map(q => intro.querySelector(q)).filter(el => el.offsetWidth).map(el => [(intro.offsetLeft + el.offsetLeft + el.scrollWidth + 14) / W, (intro.offsetTop + el.offsetTop + el.offsetHeight + 10) / HGT]);
-  const sheet = tall ? Math.max(...pages.slice(1).map(el => el.offsetHeight)) / HGT + foot : 0, introEnd = (intro.offsetTop + intro.offsetHeight) / HGT;
+  const introEnd = (intro.offsetTop + intro.offsetHeight) / HGT;
   world?.layout(W, HGT, {
-    one: tall ? [0, head + .04, 1, 1 - Math.min(sheet, .6)] : [left + .015, head + .025, .985, 1 - foot - .015],
+    one: tall ? pages.slice(1).map(el => [0, head + .04, 1, 1 - Math.min(el.offsetHeight / HGT + foot, .6)]) : [left + .015, head + .025, .985, 1 - foot - .015],
     all: tall ? [.03, introEnd + .03, .97, 1 - foot] : [.03, short ? head : .16, .97, 1 - foot - .015], words,
     end: [.05, head, .95, tall ? .56 : .66],
   });
@@ -174,7 +174,7 @@ function tick(now) {
 
   if (playing && now > nextPlay && Math.abs(p - target) < .002) {
     const facts = STOPS[stop - 1]?.facts.length || 0;
-    if (facts && live < facts - 1) { open(live + 1); nextPlay = now + 2600; } else if (stop >= LAST) { play(false); open(-1); } else { go(stop + 1, { keepPlaying: true }); nextPlay = now + 1500; }
+    if (facts && live < facts - 1) { open(live + 1); nextPlay = now + (world?.built[stop - 1]?.spots[live].act ? 4200 : 2600); } else if (stop >= LAST) { play(false); open(-1); } else { go(stop + 1, { keepPlaying: true }); nextPlay = now + 1500; }
   }
 
   // follow the target: quick for long ways, never faster than the eye
@@ -208,7 +208,7 @@ async function begin() {
   resize(); const named = STOPS.findIndex(s => `#${s.id}` === location.hash) + 1;
   if (named) { stop = named; settle(); } p = target = named || ofScroll(); stop = Math.min(LAST, Math.round(p)); below = scrollY > edge() + 2; opened = performance.now() + 1200;
   listen(); showPage(Math.abs(p - stop) < .16 ? stop : -1); requestAnimationFrame(tick);
-  const late = new Promise(r => setTimeout(r, 1800)), fonts = Promise.all([document.fonts.load('800 40px Archivo', 'Trường Đinh Thiện Lý'), document.fonts.load('900 40px Archivo', '2015')]).catch(() => {}); // signs in the scene are painted with the page's font
+  const late = new Promise(r => setTimeout(r, 1800)), fonts = Promise.all([document.fonts.load('800 40px Archivo', 'Trường Đinh Thiện Lý'), document.fonts.load('900 40px Archivo', '2013')]).catch(() => {}); // signs in the scene are painted with the page's font
   try { const { makeWorld } = await import('./world.js'); await Promise.race([late, fonts]); world = makeWorld(canvas); } catch (e) { return flat(e.message); }
   const first = clamp(Math.round(p), 1, LAST) - 1; world.build(first); if (first) world.build(0); resize(); canvas.classList.add('ready');
   for (const i of STOPS.keys()) if (!world.built[i]) { await new Promise(r => setTimeout(r, 90)); world.build(i); }

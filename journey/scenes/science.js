@@ -1,9 +1,10 @@
 import { CapsuleGeometry, Group } from '../three.slim.js';
 import { C, Kit, decal, make, matte, roundRect } from '../kit.js';
 import { cone } from '../me.js';
-import { H, TAU, TOP, base, hop, place, prop, riders, sign, spot } from './parts.js';
+import { H, TAU, TOP, base, bubble, cheer, crowd, hop, place, prop, riders, sign, spot } from './parts.js';
 
 const LAMP = [-5.3, 7.05, -5.2]; // where the lighthouse lamp sits
+const SHOW = [5.15, 0, 5.45];      // the stage of the workshop
 
 // A point on a stadium-shaped track, u from 0 to 1.
 function track(u, w, d) {
@@ -14,7 +15,7 @@ function track(u, w, d) {
   const a = q / r; return [-s / 2 - Math.sin(a) * r, -Math.cos(a) * r, -H + a];
 }
 
-/* 4. Prudential, the manager year: a lighthouse that spots risk, a monthly loop, a robot librarian. */
+/* 4. Prudential, the manager year: a lighthouse that spots risk, a monthly loop, a robot librarian, the workshop. */
 export function science() {
   const g = new Group(), k = new Kit();
   base(k, '#fff3e8', '#e2a690');
@@ -46,8 +47,12 @@ export function science() {
     // the monthly loop
     const loop = (w, d, r, y, h, c, hole) => { const s = roundRect(-3.7, -4.9, w, d, r); if (hole) s.holes.push(roundRect(-3.7, -4.9, w - hole * 2, d - hole * 2, r - hole)); k.plate(s, y, h, c); };
     loop(8, 4.4, 2.2, 0, .34, C.silver, 1.1); loop(7.8, 4.2, 2.1, .34, .06, C.night, .9);
-    k.box(4.2, 0, 6.9, 1.8, .3, .7, C.brick, { r: .06 }).gem(3.8, .5, 6.9, .4, C.grass2).gem(4.5, .48, 6.9, .34, C.lime, { turn: 1 });
-    k.tree(7.3, 3.4, .95, { turn: 2 });
+    // workshop: a stage with a screen, turned to the front corner
+    k.at(...SHOW, H / 2, () => {
+      k.box(0, 0, 0, 3.9, .34, 1.9, C.brick, { r: .06 }).box(0, .3, 0, 3.8, .07, 1.8, '#ffb36b', { r: .03 }).box(0, 0, 1.12, 1.2, .17, .4, C.stone2, { r: .04 });
+      k.box(0, 1.22, -.72, 3.6, 1.95, .12, C.ink, { r: .07 }).box(-1.35, .34, -.76, .1, 1, .1, C.steel).box(1.35, .34, -.76, .1, 1, .1, C.steel);
+      k.box(-1.4, .34, .15, .5, .82, .36, C.wood, { r: .05 }).box(-1.4, 1.13, .15, .62, .07, .46, C.bark, { r: .03, rx: .2 });
+    });
     k.person(7, .6, -1.9, { top: C.sky, long: true, legs: C.ink }).person(6.4, 1.5, -2.3, { top: C.yellow, arms: 1 });
   });
   g.add(k.mesh());
@@ -84,13 +89,26 @@ export function science() {
   g.add(k.mesh());
 
   // question and answer
-  const bubble = (color, draw, side) => { const d = decal(1.5, 1.25, p => { const { x, u } = p; p.rect(.05, .05, 1.4, .86, color, .3); x.beginPath(); x.moveTo((side ? 1.1 : .4) * u, .85 * u); x.lineTo((side ? 1.05 : .45) * u, 1.2 * u); x.lineTo((side ? .75 : .75) * u, .85 * u); x.fill(); draw(p); }, { lit: false, px: 140 }); d.rotation.y = Math.PI / 4; d.renderOrder = 3; g.add(d); return d; };
-  const ask = bubble(C.night, p => p.text('?', .75, .5, .72, C.white), false), answer = bubble(C.coral, p => p.line([[.35, .36], [1.15, .36]], C.white, .1).line([[.35, .58], [.9, .58]], C.white, .1), true);
+  const ask = bubble(g, 1.5, .95, C.night, p => p.text('?', .75, .5, .72, C.white), -1), answer = bubble(g, 1.5, .95, C.coral, p => p.line([[.35, .36], [1.15, .36]], C.white, .1).line([[.35, .58], [.9, .58]], C.white, .1), 1);
 
-  const spots = [place(LAMP[0], 9.2, LAMP[2], { focus: [-4.2, 3.6, -4] }), place(-3.7, 2.7, 4.9), spot(bot, 3.9)];
+  // workshop: what is on the screen, and the people in front of it
+  const [sx, , sz] = SHOW, on = (u, v) => [sx + (u + v) * Math.SQRT1_2, sz + (v - u) * Math.SQRT1_2]; // u along the stage, v towards the reader
+  const talks = [['Data Analytics', '& Insights Workshop', ['2024', '2025', '2026']], ['AI Fundamentals', 'and A/B Testing', ['200+ colleagues']], ['Regional AI', 'community forums', ['AI Ambassador']]];
+  const paint = n => p => {
+    const [a, b, chips] = talks[n]; let x = .2; p.rect(0, 0, 3.42, 1.77, [C.deep, C.plum, '#14736d'][n], .06).text(a, .2, .37, .35, C.white, { align: 'left', max: 2.9 }).text(b, .2, .77, .35, C.white, { align: 'left', max: 2.9 });
+    chips.forEach((c, i) => { const w = chips.length > 1 ? .72 : 2.35; p.rect(x, 1.16, w, .4, [C.yellow, C.mint, C.coral][i], .1).text(c, x + w / 2, 1.37, .26, C.ink); x += w + .08; });
+  };
+  const slide = decal(3.42, 1.77, paint(0), { lit: false, px: 170 }); slide.position.set(on(0, -.64)[0], TOP + 2.195, on(0, -.64)[1]); slide.rotation.y = H / 2; g.add(slide);
+  const people = crowd(g, [[-1.35, 1.75], [-.45, 1.8], [.45, 1.8], [1.35, 1.75], [-.95, 2.55], [0, 2.6], [.95, 2.55]].map(([u, v], i) => [...on(u, v), -Math.PI * .75 + (i - 3) * .05]), 3);
+  const late = [[-2.45, .7], [2.5, .8], [-2.9, 1.45], [2.2, 1.5], [-2.1, 1.9], [2.85, 1.35], [-3.2, .55], [1.85, 2.2], [-1.75, 2.75], [3.3, .6], [.5, 3.25], [-.55, 3.25]].map(([u, v], i) => { // they come when the workshop is pressed
+    const m = make(q => q.person(0, 0, 0, { top: [C.sky, C.yellow, C.teal, C.coral, C.white, C.mint][i % 6], legs: i % 2 ? C.night : C.steel, long: i % 3 === 1, s: .92, arms: i % 3 })), [x, z] = on(u, v); m.position.set(x, TOP, z); m.rotation.y = Math.atan2(sx - .5 - x, sz - .5 - z); m.visible = false; g.add(m); return m;
+  });
+
+  const spots = [place(LAMP[0], 9.2, LAMP[2], { focus: [-4.2, 3.6, -4] }), place(-3.7, 2.7, 4.9), spot(bot, 3.9), place(sx, 4.1, sz, { focus: [sx + .3, 1.5, sz + .3], near: .54, act: [on(1.42, .3)[0], TOP + .37, on(1.42, .3)[1], .3, 'wave'] })];
+  let shown = 0, since = 0;
   bot.userData.spin = 0; spots[2].spin = 0;
-  return {
-    group: g, spots, stand: [2.1, 5.6], face: .5,
+  const scene = {
+    group: g, spots, stand: [2.1, 5.6], face: .5, slide: null, // slide: which one is up; left alone, they change by themselves while the workshop is pressed
     tick(t, dt, live) {
       spots.forEach((s, i) => hop(s, t, dt, live === i));
       const a = t * .8; beam.rotation.y = a; beam.children.forEach(c => { c.material.opacity = .34 + spots[0].pop * .2; });
@@ -98,8 +116,12 @@ export function science() {
         b.position.y = TOP + .15 + Math.sin(t * 1.6 + i) * .03; b.rotation.z = Math.sin(t * 1.3 + i * 2) * .05;
         if (b.userData.flag) { const d = (((a - b.userData.a) % Math.PI) + Math.PI) % Math.PI; b.userData.flag.scale.setScalar(Math.max(.001, d < 2.4 ? Math.min(1, d * 6) : 1 - (d - 2.4) / .74)); }
       });
+      const on4 = spots[3].pop; since = live === 3 ? since + dt : 0;
+      const n = scene.slide ?? Math.floor(since / 2.6) % 3; if (n !== shown) { shown = n; slide.userData.redraw(paint(n)); }
+      cheer(people, t, on4 * Math.max(0, Math.sin(t * 1.3))); late.forEach((m, i) => { const k = Math.max(0, Math.min(1, on4 * 3.4 - i * .2)); m.visible = k > .01; m.scale.setScalar(Math.max(.001, k)); m.position.y = TOP + Math.sin(k * Math.PI) * .5 + Math.abs(Math.sin(t * 5 + i)) * .16 * Math.max(0, Math.sin(t * 1.3)) * k; });
       loopers.userData.tick(t * (1 + spots[1].pop * .02)); cal.scale.setScalar(1 + spots[1].pop * .22);
       [ask, answer].forEach((d, i) => { const q = (t * .28 + (i ? .62 : 0)) % 1, s = q < .62 ? Math.min(1, q * 12, (.62 - q) * 14) : 0; d.scale.setScalar(Math.max(.001, s * (1 + spots[2].pop * .25))); d.position.set(4.7 + (i ? .9 : -1.1), TOP + 4.1 + (i ? .55 : 0) + spots[2].pop * .5, 1.2 + (i ? -1.1 : .9)); });
     },
   };
+  return scene;
 }
