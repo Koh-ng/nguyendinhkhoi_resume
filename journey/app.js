@@ -104,7 +104,7 @@ function listen() {
     const a = e.target.closest('a[href^="#"]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const id = a.hash.slice(1), k = id === 'top' ? 0 : STOPS.findIndex(s => s.id === id) + 1 || -1, place = document.getElementById(id);
     if (k < 0 && !place) return;
-    e.preventDefault(); history.pushState(null, '', a.hash); if (k >= 0) toStop(k); else toCV(place);
+    e.preventDefault(); try { history.pushState(null, '', a.hash); } catch { /* not allowed inside some frames */ } if (k >= 0) toStop(k); else toCV(place);
   });
   on(window, 'popstate', () => { opened = performance.now() + 500; expected = -9; errand = null; play(false); }); // Back: the browser scrolls, the scene follows at once
   goButtons.forEach(b => on(b, 'click', () => go(+b.dataset.go)));
