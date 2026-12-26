@@ -67,7 +67,7 @@ html.three { overflow-anchor: none; } /* journey/app.js keeps the reader's place
 .three .intro { left: var(--pad); top: clamp(64px, 9vh, 92px); max-width: 640px; pointer-events: none; }
 .intro .row, .intro a, .intro button { pointer-events: auto; }
 
-.stop { left: var(--pad); top: 50%; width: min(400px, 34vw); background: var(--paper); border-radius: 26px; padding: 28px 28px 14px; box-shadow: 0 24px 60px -28px rgba(27, 36, 64, .5); max-height: calc(100% - var(--foot) - var(--head) - 36px); overflow: auto; translate: 0 calc(-50% + (var(--head) - var(--foot)) / 2 - 4px); line-height: 1.45; }
+.stop { left: var(--pad); top: 50%; width: min(400px, 34vw); background: var(--paper); border-radius: 26px; padding: 28px 28px 14px; box-shadow: 0 24px 60px -28px rgba(27, 36, 64, .5); max-height: calc(100% - var(--foot) - var(--head) - 36px); overflow: auto; scrollbar-width: thin; scrollbar-color: #c9bfa9 transparent; translate: 0 calc(-50% + (var(--head) - var(--foot)) / 2 - 4px); line-height: 1.45; }
 .stop .dates { color: var(--red); font-weight: 700; font-size: 16px; font-variant-numeric: tabular-nums; }
 .stop h2 { font-size: clamp(30px, 2.9vw, 42px); line-height: 1; font-weight: 830; font-stretch: 108%; letter-spacing: -.025em; margin-top: 8px; }
 .stop .job { color: var(--soft); margin-top: 10px; text-wrap: pretty; }
