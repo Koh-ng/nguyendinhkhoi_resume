@@ -12,13 +12,14 @@ Plain HTML, CSS and JavaScript modules. There is no build step: what is on `main
 | --- | --- |
 | The CV on the page | `index.html`, from `<div id="cv">` down |
 | The words and dates of the five stops | `journey/story.js` |
-| The PDF | `nguyendinhkhoi_cv.pdf` (a file of its own, so keep its facts in step with the page) |
-| Colours, type and layout | `style.css` |
+| The formal CV, for job applications | `nguyendinhkhoi_cv_formal.pdf` |
+| The color CV, in the style of the page | `nguyendinhkhoi_cv.pdf` |
+| Colors, type and layout | `style.css` |
 | An island | `journey/scenes/`, one file per island |
 | Khoi and the tiger | `journey/me.js` |
 | How scrolling, keys and presses move the scene | `journey/app.js` |
 
-The islands in the CV are still pictures of the same scenes, in `pictures/`. They do not change by themselves when a scene changes.
+The two PDFs are files of their own: when a fact changes, change it on the page and in both. The islands in the CV and the two small sheets beside the export buttons are still pictures, in `pictures/`. They do not change by themselves either.
 
 ## See it on your computer
 

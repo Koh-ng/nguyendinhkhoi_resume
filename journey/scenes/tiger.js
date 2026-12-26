@@ -1,7 +1,7 @@
 import { CanvasTexture, CatmullRomCurve3, Color, Group, Mesh, MeshLambertMaterial, SRGBColorSpace, SphereGeometry, TubeGeometry, Vector3 } from '../three.slim.js';
 import { C, Kit, decal, make } from '../kit.js';
 import { tiger3d } from '../me.js';
-import { H, TAU, TOP, base, hop, place, riders, sign } from './parts.js';
+import { H, TAU, TOP, base, hop, place, prop, riders, sign, spot } from './parts.js';
 
 // Rough outlines in degrees, enough to recognise Asia and the Pacific.
 const LAND = [
@@ -23,7 +23,7 @@ function worldMap() {
   const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
-/* 5. Tiger Tribe: the hub, a globe that takes the same parcel everywhere, glass pipes, the board. */
+/* 5. Tiger Tribe: the hub, a globe that takes the same parcel everywhere, scales that weigh A against B, glass pipes, the board. */
 export function tiger() {
   const g = new Group(), k = new Kit(), paint = '#ff9f38';
   base(k, '#f8f6df', '#b4cd86');
@@ -51,6 +51,15 @@ export function tiger() {
     for (const [x, z] of [[-7.4, .6], [-7.4, 2.2]]) k.gem(x, .3, z, .5, C.grass2, { sy: .8, turn: z });
     k.person(7.5, 3.3, -2.8, { top: C.white, long: true, legs: C.ink, arms: 2 }).person(7.9, 4.3, -2.4, { top: C.sky, legs: C.night });
   });
+  // scales: a pan each for A and B
+  const scales = prop(g, k, -3.8, 1, { color: C.ink, trim: C.gold, r: .8, h: .3 }, () => make(q => q.cyl(0, 0, 0, .4, .12, C.gold, { r2: .3 }).cyl(0, .1, 0, .08, 1.9, C.gold, { seg: 14 }).ball(0, 2.08, 0, .15, C.red)));
+  scales.rotation.y = Math.PI / 4;
+  const beam = make(q => q.box(0, -.06, 0, 1.9, .12, .16, C.ink, { r: .05 }).ball(-.88, 0, 0, .11, C.gold).ball(.88, 0, 0, .11, C.gold)); beam.position.y = 1.82;
+  const pans = [['A', C.coral], ['B', C.blue]].map(([s, c]) => {
+    const m = make(q => { for (const d of [-1, 1]) q.cyl(d * .2, -.84, 0, .02, .86, C.steel, { rz: d * .49, seg: 6 }); q.cyl(0, -.9, 0, .34, .1, C.gold, { r2: .46, seg: 28 }).box(0, -.8, 0, .5, .5, .5, c, { r: .06 }); });
+    const face = decal(.5, .5, p => p.text(s, .25, .27, .42, C.white, { weight: 900 }), { px: 180 }); face.position.set(0, -.55, .26); m.add(face); return m;
+  });
+  scales.add(beam, ...pans);
   g.add(k.mesh());
   sign(g, 6, 1.4, -4.9, TOP + 3.1, -2.36, 0, p => p.text('Tiger Tribe', 3, .52, .86, C.ink, { weight: 900 }).text('APAC D&A Hub', 3, 1.12, .36, '#b04a06', { weight: 700 }), { px: 150 });
 
@@ -82,14 +91,15 @@ export function tiger() {
 
   const cat = tiger3d(); cat.position.set(.7, TOP, 1.5); cat.rotation.y = .72; g.add(cat);
 
-  const spots = [place(4.6, 7, -4.7, { focus: [4.6, 3.6, -4.7] }), place(-2.9, 4.7, 5.9, { focus: [-4.2, 2, 4.4] }), place(5.9, 4.2, 1.2, { focus: [5.9, 2, 1.2] })];
+  const spots = [place(4.6, 7, -4.7, { focus: [4.6, 3.6, -4.7] }), spot(scales, 3, { spin: 0 }), place(-2.9, 4.7, 5.9, { focus: [-4.2, 2, 4.4] }), place(5.9, 4.2, 1.2, { focus: [5.9, 2, 1.2] })];
   return {
     group: g, spots, stand: [4.1, 5.6], face: .5, cat,
     tick(t, dt, live) {
       spots.forEach((s, i) => hop(s, t, dt, live === i));
       turn.rotation.y = -2.75 + Math.sin(t * .22) * .45; fleet.forEach((s, i) => { s.rotation.y = t * (.55 + i * .07) + i * 1.9; });
       globe.scale.setScalar(1 + spots[0].pop * .08);
-      beads.userData.tick(t); bars.forEach((b, i) => { b.scale.y = .35 + .4 * (.5 + .5 * Math.sin(t * 1.4 + i * 1.3)); }); screen.scale.setScalar(1 + spots[1].pop * .2);
+      beads.userData.tick(t); bars.forEach((b, i) => { b.scale.y = .35 + .4 * (.5 + .5 * Math.sin(t * 1.4 + i * 1.3)); }); screen.scale.setScalar(1 + spots[2].pop * .2);
+      const lean = Math.sin(t * .9) * .16 * (1 - spots[1].pop) + .2 * spots[1].pop; beam.rotation.z = -lean; pans.forEach((m, i) => { const d = i * 2 - 1; m.position.set(d * .88 * Math.cos(lean), 1.82 - d * .88 * Math.sin(lean), 0); });
       cards.forEach((m, i) => { const q = (t * .055 + i / 6) % 1 * 3, c = Math.floor(q), f = Math.max(0, (q - c - .8) / .2), e = f * f * (3 - 2 * f), row = i % 3; m.position.set(-1.38 + (c + (c < 2 ? e : 0)) * 1.38, 2.72 - row * .62, .14 + Math.sin(f * Math.PI) * .3); m.scale.setScalar(c === 2 && f ? Math.max(.001, 1 - e) : c === 0 && q < .15 ? Math.max(.001, q / .15) : 1); });
       cat.userData.pose('stand', t);
     },

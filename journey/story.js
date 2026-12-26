@@ -45,6 +45,7 @@ export const STOPS = [
     dates: 'Sep 2026 – now', title: 'Tiger Tribe', role: 'Machine Learning Engineer, APAC D&A Hub',
     facts: [
       ['One build, many markets', 'Use cases go out country by country with Databricks Asset Bundles and Hydra configs.'],
+      ['Impact, measured', 'Analyzed the pilot of a product recommendation model with CUPED, and set up the team’s shared repository for measuring value.'],
       ['Dataflows and mart tables', 'Owns the flows that build the tables behind the dashboards.'],
       ['One way of working', 'Set up a Jira-based governance framework for logging and tracking the team’s work.'],
     ],

@@ -113,8 +113,18 @@ html.three { overflow-anchor: none; } /* journey/app.js keeps the reader's place
 #cv .lead { font-size: clamp(18px, 1.55vw, 22px); line-height: 1.45; color: var(--soft); max-width: 36em; margin-top: 1.4em; text-wrap: pretty; }
 #cv .row { margin-top: 28px; } #cv .ghost { background: var(--plain); }
 
+.about { display: grid; gap: clamp(40px, 5vw, 64px); }
 .about h2 { max-width: 11.5em; }
-.about .years { width: min(100%, 1080px); margin: clamp(36px, 5vw, 64px) auto 0; }
+.about .years { width: min(100%, 1080px); margin: 0 auto; }
+
+/* the two PDFs, as sheets of paper */
+.export { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(16px, 2.2vw, 32px); max-width: 560px; }
+.export a { display: grid; justify-items: start; text-decoration: none; }
+.export img { width: 100%; border-radius: 4px; outline: 1px solid var(--line); box-shadow: 0 22px 44px -26px rgba(27, 36, 64, .6); margin-bottom: 20px; rotate: -1.6deg; transition: rotate .3s, translate .3s; }
+.export li + li img { rotate: 1.4deg; } .export a:hover img { rotate: 0deg; translate: 0 -6px; }
+.export b { font-size: clamp(21px, 1.75vw, 25px); font-weight: 800; font-stretch: 108%; letter-spacing: -.025em; line-height: 1.2; }
+.export span { color: var(--soft); line-height: 1.35; }
+.export i { font-style: normal; margin-top: 14px; }
 
 #experience, #skills, #education, #events { padding-top: clamp(80px, 9.5vw, 136px); }
 #cv section > h2 { margin-bottom: clamp(84px, 9vw, 124px); } #cv #events > h2 { margin-bottom: clamp(32px, 4vw, 56px); }
@@ -175,6 +185,7 @@ html.three { overflow-anchor: none; } /* journey/app.js keeps the reader's place
 } }
 
 @media (min-width: 900px) {
+  .about { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; } .about .years { grid-column: 1 / -1; }
   #experience .panel { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: start; }
   #experience figure { position: sticky; top: calc(var(--head) + 24px); margin: -84px -28px 40px -34px; } /* the island stays beside the text while you read */ #experience .visit { bottom: -14px; }
   .bag dl > div { grid-template-columns: 11.5em 1fr; }
@@ -216,12 +227,12 @@ html.three { overflow-anchor: none; } /* journey/app.js keeps the reader's place
 @media print {
   @page { margin: 13mm 16mm; }
   :root { --pad: 0px; font-size: 10.5pt; } html, body, #cv, #contact { background: none !important; }
-  .skip, #bar, #track, #view, #pins, #stops, #line, .route, .row, .intro .lead, .years, .panel figure, .moments img, .panel::before, #contact { display: none !important; }
+  .skip, #bar, #track, #view, #pins, #stops, #line, .route, .row, .intro .lead, .export, .years, .panel figure, .moments img, .panel::before, #contact { display: none !important; }
   #journey, #journey .intro { position: static !important; display: block !important; visibility: visible !important; opacity: 1 !important; transform: none !important; padding: 0 !important; max-width: none; }
   .page h1 { font-size: 30pt !important; margin: 0; } .role { font-size: 14pt; color: var(--red); margin-top: 4pt; }
   #cv { padding: 14pt 0 0; } #cv h2, #cv #events > h2 { font-size: 17pt; line-height: 1.1; margin: 0 0 6pt !important; break-after: avoid; } .about h2 { max-width: none; } #cv .lead { font-size: 10.5pt; margin-top: 0; max-width: none; }
   #experience, #skills, #education, #events { padding-top: 16pt; }
-  .panel, .bag { background: none; color: inherit; border-radius: 0; } li, .bag dl > div { break-inside: avoid; } .panel h3, .org, .sum, .panel .dates { break-after: avoid; } #experience .panel, .pair, .moments, .pair .panel { display: block; } #experience .panel + .panel, .pair .panel + .panel, .moments article + article { margin-top: 12pt; }
+  .panel, .bag { background: none; color: inherit; border-radius: 0; } li, .bag dl > div { break-inside: avoid; } .panel .dates { display: block; } .panel h3, .org, .sum, .panel .dates, .moments figure { break-after: avoid; } #experience .panel, .pair, .moments, .pair .panel { display: block; } #experience .panel + .panel, .pair .panel + .panel, .moments article + article { margin-top: 12pt; }
   .panel .text, .bag { padding: 0; } .panel h3, .moments h3 { font-size: 13pt; margin-top: 2pt; break-after: avoid; } .org, .sum, .roles { font-size: 10.5pt; margin-top: 3pt; max-width: none; } .panel .text > ul:not(.tools), .moments ul { margin-top: 5pt; gap: 3pt; } .panel .text > ul:not(.tools) li, .moments li { max-width: none; padding-left: 14pt; } .panel .text > ul:not(.tools) li::before, .moments li::before { width: 5pt; height: 5pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .roles li { padding: 2pt 0; } .roles li::before { display: none; } .moments figcaption { position: static; } .panel .dates, .moments figcaption, .tools li, .bag li { background: none; padding: 0 9pt 0 0; font-size: 10.5pt; } .tools { margin-top: 5pt; gap: 0; } .bag dl > div { grid-template-columns: 11em 1fr; padding: 3pt 0; border-color: var(--line); } .bag dt { font-size: 10.5pt; padding: 0; } .bag ul { gap: 0; }
 }
