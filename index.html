@@ -1,245 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nguyen Dinh Khoi | Data Science Manager</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        .gradient-text { background: linear-gradient(90deg, #2563eb, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(229, 231, 235, 0.5); }
-        .section-dot { height: 12px; width: 12px; background: #2563eb; border-radius: 50%; display: inline-block; margin-right: 1rem; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khoi Nguyen | Machine Learning Engineer</title>
+<meta name="description" content="Nguyen Dinh Khoi is a Machine Learning Engineer at Tiger Tribe APAC D&amp;A Hub. Travel the route from school yard to production models in 3D, or read the CV.">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#fff1dc">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Khoi Nguyen, Machine Learning Engineer">
+<meta property="og:description" content="From a school yard in Ho Chi Minh City to models that run across Asia Pacific, in five stops.">
+<meta property="og:url" content="https://koh-ng.github.io/nguyendinhkhoi_resume/">
+<meta property="og:image" content="https://koh-ng.github.io/nguyendinhkhoi_resume/pictures/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="pictures/khoi.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+<!-- The 3D layout is on from the first paint. journey/app.js takes the class off again if the browser cannot draw it. -->
+<script>if (window.WebGL2RenderingContext) document.documentElement.classList.add('three');</script>
+<script type="module" src="journey/app.js" onerror="document.documentElement.classList.remove('three')"></script>
+<!-- fetch every part of the journey at once, not one after the other -->
+<link rel="modulepreload" href="journey/three.slim.js">
+<link rel="modulepreload" href="journey/story.js">
+<link rel="modulepreload" href="journey/world.js">
+<link rel="modulepreload" href="journey/stage.js">
+<link rel="modulepreload" href="journey/kit.js">
+<link rel="modulepreload" href="journey/me.js">
+<link rel="modulepreload" href="journey/scenes.js">
+<link rel="modulepreload" href="journey/scenes/parts.js">
+<link rel="modulepreload" href="journey/scenes/school.js">
+<link rel="modulepreload" href="journey/scenes/campus.js">
+<link rel="modulepreload" href="journey/scenes/analytics.js">
+<link rel="modulepreload" href="journey/scenes/science.js">
+<link rel="modulepreload" href="journey/scenes/tiger.js">
 </head>
-<body class="bg-slate-50 text-slate-900 leading-relaxed">
+<body>
+<a class="skip" href="#cv">Skip to the CV</a>
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass-card">
-        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-            <span class="font-bold text-xl tracking-tight">NGUYEN DINH<span class="text-blue-600"> KHOI</span></span>
-            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600 items-center">
-                <a href="#about" class="hover:text-blue-600 transition">About</a>
-                <a href="#experience" class="hover:text-blue-600 transition">Experience</a>
-                <a href="#projects" class="hover:text-blue-600 transition">Projects</a>
-                <a href="#skills" class="hover:text-blue-600 transition">Skills</a>
-                <a href="nguyendinhkhoi_cv.pdf" download class="flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-full hover:bg-blue-700 transition shadow-lg shadow-blue-200">
-                    <i data-lucide="download" class="w-4 h-4"></i> Resume
-                </a>
-            </div>
+<header id="bar">
+  <a class="name" href="#top">Khoi Nguyen</a>
+  <nav aria-label="CV">
+    <a class="short" href="#cv">Read the CV</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="get" href="nguyendinhkhoi_cv.pdf" download>Download CV</a>
+</header>
+
+<main id="top">
+
+<!-- The journey. The five stops are written in journey/story.js. -->
+<section id="journey" aria-label="The route so far">
+  <canvas id="view" aria-hidden="true"></canvas>
+  <div id="pins" aria-hidden="true"></div>
+
+  <div class="page intro on" data-page="0" tabindex="-1">
+    <h1>Khoi Nguyen</h1>
+    <p class="role">Machine Learning Engineer</p>
+    <p class="lead">From a school yard in Ho Chi Minh City to models that run across Asia Pacific, in five stops.</p>
+    <p class="row">
+      <button class="go" id="start" type="button">Start the journey</button>
+      <a class="ghost" href="#cv">Read the CV</a>
+    </p>
+  </div>
+  <img class="route" src="pictures/route.webp" alt="Five small islands joined by a dashed red line: a school yard, a campus by the bay, two offices and a tiger-striped hub." width="1800" height="763" loading="lazy">
+
+  <div id="stops"></div>
+  <nav id="line" aria-label="Stops on the route">
+    <button id="play" type="button" aria-pressed="false" aria-label="Play the journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-play" d="M8 5.2v13.6L19 12z"/><path class="is-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></button>
+    <ol id="stations"></ol>
+  </nav>
+</section>
+<div id="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- The CV. Plain HTML: change the words here, and keep the PDF in step. -->
+<div id="cv" tabindex="-1">
+  <section class="about wrap">
+    <div>
+      <h2>I take machine learning from notebook to production.</h2>
+      <p class="lead">I deploy ML and AI use cases for markets across APAC at Tiger Tribe APAC D&amp;A Hub, and measure the impact they have. Before that, I spent three years at Prudential Vietnam building prediction models, data platforms and a GenAI knowledge hub.</p>
+      <p class="row">
+        <a class="ghost" href="https://www.linkedin.com/in/kn02" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="ghost" href="mailto:khoind2601@gmail.com">Email</a>
+      </p>
+    </div>
+    <!-- Two PDFs of the same CV. Both are files of their own: change them together with the words below. -->
+    <ul class="export" aria-label="Export the CV">
+      <li><a href="nguyendinhkhoi_cv_formal.pdf" download="Nguyen-Dinh-Khoi-CV.pdf">
+        <img src="pictures/cv-formal.webp" alt="" width="480" height="679" loading="lazy">
+        <b>Formal CV</b> <span>For job applications</span> <i class="go">Export PDF</i>
+      </a></li>
+      <li><a href="nguyendinhkhoi_cv.pdf" download>
+        <img src="pictures/cv-color.webp" alt="" width="480" height="679" loading="lazy">
+        <b>Color CV</b> <span>In this page’s style</span> <i class="ghost">Export PDF</i>
+      </a></li>
+    </ul>
+    <img class="years" src="pictures/five-khois.webp" alt="Khoi five times in a row: school uniform with a backpack, graduation gown, first office shirt, blazer, and tiger stripes." width="1700" height="438" loading="lazy">
+  </section>
+
+  <section id="experience" class="wrap" tabindex="-1">
+    <h2>Experience</h2>
+
+    <article class="panel tiger">
+      <div class="text">
+        <p class="dates">Sep 2026 – Present</p>
+        <h3>Machine Learning Engineer</h3>
+        <p class="org">Tiger Tribe APAC D&amp;A Hub</p>
+        <p class="sum">Deploying ML and AI use cases for countries across the APAC region, from data foundation to production, and measuring the impact they have.</p>
+        <ul>
+          <li><b>Multi-country deployment.</b> Productionized use cases for APAC markets with Databricks Asset Bundles and Hydra configs, so that a use case built for one market can be configured and released for the next.</li>
+          <li><b>Experiment analysis.</b> Analyzed the pilot of a product recommendation model, reducing variance with CUPED and testing sensitivity to outliers. The global analytics team reviewed and signed off the method and the result.</li>
+          <li><b>Recommendation pipelines.</b> Updated the customer filter and returned-order logic for three markets, validated the outputs before and after, and documented the deployment process.</li>
+          <li><b>Value measurement.</b> Defined and ran the method that measures the value of a sales dashboard. Set up the team’s shared repository for such studies, with reusable code, CI checks and AI agent skills.</li>
+          <li><b>Pipelines and data marts.</b> Own and maintain the dataflows that build the mart tables behind the dashboard reporting stream. Ran monthly data quality checks, and set up a new market’s data connection.</li>
+          <li><b>Ways of working.</b> Set up a Jira-based governance framework and led the change to a standard way of logging and tracking the team’s work.</li>
+        </ul>
+        <ul class="tools" aria-label="Tools"><li>Databricks Asset Bundles</li><li>Hydra</li><li>Python</li></ul>
+      </div>
+      <figure><img src="pictures/tiger.webp" alt="" width="1240" height="922" loading="lazy"><a class="visit" href="#tiger">See this stop in 3D</a></figure>
+    </article>
+
+    <article class="panel manager">
+      <div class="text">
+        <p class="dates">Jan 2026 – Aug 2026</p>
+        <h3>Data Science Manager</h3>
+        <p class="org">Prudential Vietnam</p>
+        <p class="sum">Analytics &amp; Data Solutions team, turning business problems into models and data products.</p>
+        <ul>
+          <li><b>Early warning model.</b> Led the enhancement and deployment of a model that flags high-risk cases with 74.5% precision and 75.6% recall, cutting manual review workload by more than 50%.</li>
+          <li><b>Churn prediction.</b> Built and productionized churn models with automated monthly pipelines and model monitoring.</li>
+          <li><b>GenAI knowledge hub.</b> Architected an LLM application over product, underwriting and claims data that answers business questions in real time for underwriting and claims teams.</li>
+        </ul>
+        <ul class="tools" aria-label="Tools"><li>Scikit-learn</li><li>Airflow</li><li>SQL</li><li>Python</li><li>FastAPI</li><li>OpenAI API</li><li>Docker</li></ul>
+      </div>
+      <figure><img src="pictures/manager.webp" alt="" width="1240" height="979" loading="lazy"><a class="visit" href="#manager">See this stop in 3D</a></figure>
+    </article>
+
+    <article class="panel trainee">
+      <div class="text">
+        <p class="dates">Jun 2023 – Dec 2025</p>
+        <h3>Management Trainee, Data Analytics</h3>
+        <p class="org">Prudential Vietnam</p>
+        <p class="sum">Rotated through data engineering, business intelligence and data science, in five roles on one data team.</p>
+        <ol class="roles" aria-label="Roles">
+          <li><b>Data Warehouse Engineer</b> <span>Sep 2023 – Feb 2024</span></li>
+          <li><b>Business Intelligence Analyst</b> <span>Mar – Aug 2024</span></li>
+          <li><b>Data Scientist</b> <span>Sep – Dec 2024</span></li>
+          <li><b>Data Business Partner</b> <span>Jan – Jun 2025</span></li>
+          <li><b>Data Analyst</b> <span>Jul – Dec 2025</span></li>
+        </ol>
+        <ul>
+          <li><b>BI optimization.</b> Initiated and led a data model redesign and pipeline optimization that made the BI system 3x faster.</li>
+          <li><b>Self-service analytics.</b> Built dashboards and analytics tools on the redesigned data model, used by 200+ people.</li>
+          <li><b>Data platform.</b> Designed and maintained the data warehouse and marts for distribution, operations, claims and premium collection. Automated data quality monitoring raised data integrity by 20%.</li>
+          <li><b>Metrics foundation.</b> Delivered 100+ standard metrics for compensation design, performance tracking and win/loss analysis.</li>
+          <li><b>Customer insights platform.</b> Led it end to end: feature engineering, the API and the web app for stakeholders.</li>
+        </ul>
+        <ul class="tools" aria-label="Tools"><li>Power BI</li><li>SQL</li><li>Airflow</li><li>Data modeling</li></ul>
+      </div>
+      <figure><img src="pictures/prudential.webp" alt="" width="1240" height="1027" loading="lazy"><a class="visit" href="#prudential">See this stop in 3D</a></figure>
+    </article>
+  </section>
+
+  <section id="skills" class="wrap" tabindex="-1">
+    <div class="bag">
+      <h2>Skills</h2>
+      <dl>
+        <div><dt>ML engineering</dt><dd><ul><li>Databricks</li><li>Databricks Asset Bundles</li><li>Hydra</li><li>Docker</li><li>Airflow</li><li>Jenkins</li><li>GitHub Actions</li><li>FastAPI</li></ul></dd></div>
+        <div><dt>Machine learning</dt><dd><ul><li>Scikit-learn</li><li>Predictive modeling</li><li>Model evaluation and monitoring</li><li>Hypothesis testing</li><li>A/B testing</li><li>CUPED</li></ul></dd></div>
+        <div><dt>GenAI</dt><dd><ul><li>OpenAI API</li><li>LLM applications</li><li>Copilot</li></ul></dd></div>
+        <div><dt>Programming</dt><dd><ul><li>Python (Pandas, NumPy)</li><li>SQL</li><li>R</li></ul></dd></div>
+        <div><dt>BI and visualization</dt><dd><ul><li>Power BI</li><li>Tableau</li><li>Streamlit</li><li>Grafana</li></ul></dd></div>
+        <div><dt>Delivery</dt><dd><ul><li>Jira</li><li>Team governance</li><li>Stakeholder engagement</li></ul></dd></div>
+        <div><dt>LOMA certificates</dt><dd><ul><li>281, insurance and annuities</li><li>291, insurance operations</li><li>335, operational excellence</li></ul></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="education" class="wrap" tabindex="-1">
+    <h2>Education</h2>
+    <div class="pair">
+      <article class="panel campus">
+        <figure><img src="pictures/campus.webp" alt="" width="1240" height="967" loading="lazy"><a class="visit" href="#campus">See this stop in 3D</a></figure>
+        <div class="text">
+          <p class="dates">Aug 2020 – May 2023</p>
+          <h3>BSc (Hons) Data Science and Business Analytics</h3>
+          <p class="org">University of London, SIM Global Education</p>
+          <ul>
+            <li>First Class Honours, with 11 of 12 units at First Class</li>
+            <li>SIM Silver Award for top students in the graduating cohort</li>
+            <li>Commendation Award for academic achievement, 2021 and 2022</li>
+          </ul>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="about" class="pt-32 pb-20 px-6">
-        <div class="max-w-5xl mx-auto">
-            <div class="max-w-3xl">
-                <h2 class="text-blue-600 font-semibold mb-4 flex items-center">
-                    <span class="w-8 h-px bg-blue-600 mr-2"></span> DATA SCIENCE MANAGER
-                </h2>
-                <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight">
-                    Building scalable <span class="gradient-text">AI solutions</span> for business growth.
-                </h1>
-                <p class="text-lg text-slate-600 mb-8 leading-relaxed">
-                    Data Science & Analytics professional with 3+ years of experience delivering end-to-end data solutions. 
-                    From high-performance data infrastructure to GenAI-powered knowledge hubs at Prudential Vietnam.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="https://www.linkedin.com/in/kn02" target="_blank" class="flex items-center gap-2 bg-[#0077b5] text-white px-6 py-3 rounded-xl hover:opacity-90 transition shadow-lg shadow-blue-100 font-medium">
-                        <i data-lucide="linkedin" class="w-5 h-5" stroke-width="2.5"></i> LinkedIn
-                    </a>
-                    <a href="mailto:khoind2601@gmail.com" class="flex items-center gap-2 border border-slate-200 bg-white px-6 py-3 rounded-xl hover:bg-slate-50 transition font-medium">
-                        <i data-lucide="mail" class="w-5 h-5"></i> Email Me
-                    </a>
-                </div>
-            </div>
+      </article>
+      <article class="panel school">
+        <figure><img src="pictures/school.webp" alt="" width="1240" height="925" loading="lazy"><a class="visit" href="#school">See this stop in 3D</a></figure>
+        <div class="text">
+          <p class="dates">Aug 2013 – May 2020</p>
+          <h3>Đinh Thiện Lý School</h3>
+          <p class="org">Secondary and high school, Ho Chi Minh City</p>
+          <ul>
+            <li>Top five graduate, class of 2020, with a grade of 9.3 out of 10</li>
+            <li>Gold medal at the city’s “30 April” physics olympiad, 2018 and 2019</li>
+            <li>Second prize in 2017 and third prize in 2020 in the city physics contest</li>
+            <li>Academic scholarship every year, 2017 to 2020</li>
+          </ul>
         </div>
-    </section>
+      </article>
+    </div>
+  </section>
 
-    <!-- Key Metrics / Stats -->
-    <section class="py-12 bg-white border-y border-slate-100">
-        <div class="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8">
-            <div class="text-center">
-                <div class="text-3xl font-bold text-blue-600">>50%</div>
-                <div class="text-sm text-slate-500 uppercase tracking-wider">Workload Reduced</div>
-            </div>
-            <div class="text-center">
-                <div class="text-3xl font-bold text-blue-600">3X</div>
-                <div class="text-sm text-slate-500 uppercase tracking-wider">System Speedup</div>
-            </div>
-            <div class="text-center">
-                <div class="text-3xl font-bold text-blue-600">75%</div>
-                <div class="text-sm text-slate-500 uppercase tracking-wider">Model Recall</div>
-            </div>
-            <div class="text-center">
-                <div class="text-3xl font-bold text-blue-600">200+</div>
-                <div class="text-sm text-slate-500 uppercase tracking-wider">Dashboard Users</div>
-            </div>
-        </div>
-    </section>
+  <section id="events" class="wrap" tabindex="-1">
+    <h2>Events and community</h2>
+    <div class="moments">
+      <article>
+        <figure><img src="pictures/event-workshop.webp" alt="Khoi on a small stage at the Data Analytics and Insights Workshop, with colleagues around it." width="1080" height="760" loading="lazy"><figcaption>2024 – 2026</figcaption></figure>
+        <h3>Prudential Vietnam</h3>
+        <ul>
+          <li><b>Data Analytics &amp; Insights Workshop.</b> Lead organizer of the Data Department’s annual workshop in 2024, 2025 and 2026.</li>
+          <li><b>AI Fundamentals and A/B Testing.</b> Designed and led training sessions for 200+ employees.</li>
+          <li><b>AI Ambassador.</b> Represented Prudential Vietnam in regional AI community forums.</li>
+        </ul>
+      </article>
+      <article>
+        <figure><img src="pictures/event-night.webp" alt="Khoi in a graduation gown on a rooftop dance floor, with friends in conical hats under lanterns." width="1080" height="760" loading="lazy"><figcaption>Aug 2022 – Jun 2023</figcaption></figure>
+        <h3>SIM, Singapore</h3>
+        <ul>
+          <li><b>International Student Night.</b> Performed for the Vietnamese community at SIM.</li>
+          <li><b>Community training.</b> Led a session every two weeks for ten members, and arranged practice and friendly matches with the teams of other nations.</li>
+        </ul>
+      </article>
+      <article>
+        <figure><img src="pictures/event-camp.webp" alt="Khoi in the school yard teaching four children to say hello in Vietnamese, while a water rocket comes down on a parachute." width="1080" height="760" loading="lazy"><figcaption>2018 – 2019</figcaption></figure>
+        <h3>Đinh Thiện Lý School</h3>
+        <ul>
+          <li><b>Bilingual Summer Camp, 2018.</b> Team leader at a camp of Taiwan’s Ministry of Education. Taught Vietnamese to Taiwanese-Vietnamese teenagers aged 10 to 16.</li>
+          <li><b>Competitions, 2018.</b> Entered the Vietnam Water Rocket Competition, and won third prize in the school-wide research competition.</li>
+          <li><b>Taiwan–Vietnam forum, 2019.</b> Joined the International Forum for Taiwan–Vietnam Talented Senior High School Students.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
 
-    <!-- Experience -->
-    <section id="experience" class="py-24 px-6">
-        <div class="max-w-5xl mx-auto">
-            <h3 class="text-3xl font-bold mb-12">Professional Journey</h3>
-            
-            <div class="space-y-16">
-                <!-- Current Role -->
-                <div class="grid md:grid-cols-3 gap-8">
-                    <div class="md:col-span-1">
-                        <p class="text-slate-400 font-medium">Jan 2026 — Present</p>
-                        <h4 class="font-bold text-xl">Prudential Vietnam</h4>
-                        <p class="text-blue-600">Data Science Manager</p>
-                    </div>
-                    <div class="md:col-span-2 space-y-4">
-                        <p class="text-slate-600">Leading the Analytics & Data Solutions team to bridge technical output with strategic corporate objectives.</p>
-                        <ul class="space-y-3">
-                            <li class="flex gap-3 text-slate-700">
-                                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 shrink-0"></i>
-                                <span><b>MLOps & Deployment:</b> Productionized churn prediction models and automated monthly pipelines.</span>
-                            </li>
-                            <li class="flex gap-3 text-slate-700">
-                                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 shrink-0"></i>
-                                <span><b>GenAI Strategy:</b> Architected a knowledge hub integrating product, underwriting, and claims data using LLMs.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- MT Role -->
-                <div class="grid md:grid-cols-3 gap-8">
-                    <div class="md:col-span-1">
-                        <p class="text-slate-400 font-medium">Jun 2023 — Dec 2025</p>
-                        <h4 class="font-bold text-xl">Prudential Vietnam</h4>
-                        <p class="text-blue-600">Management Trainee</p>
-                    </div>
-                    <div class="md:col-span-2 space-y-4">
-                        <p class="text-slate-600">Rotated through Data Science, BI, and Engineering to build a unified analytics foundation.</p>
-                        <ul class="space-y-3">
-                            <li class="flex gap-3 text-slate-700">
-                                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 shrink-0"></i>
-                                <span>Optimized BI systems for 200+ users, reducing query latency by 300%.</span>
-                            </li>
-                            <li class="flex gap-3 text-slate-700">
-                                <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-500 shrink-0"></i>
-                                <span>Standardized 100+ metrics for compensation and win/loss analysis.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects / Focus Areas -->
-    <section id="projects" class="py-24 bg-slate-900 text-white px-6">
-        <div class="max-w-5xl mx-auto">
-            <h3 class="text-3xl font-bold mb-12">Key Initiatives</h3>
-            <div class="grid md:grid-cols-2 gap-8">
-                <!-- Project 1 -->
-                <div class="p-8 rounded-2xl bg-slate-800 border border-slate-700 hover:border-blue-500 transition">
-                    <i data-lucide="brain-circuit" class="w-10 h-10 text-blue-400 mb-6"></i>
-                    <h4 class="text-xl font-bold mb-3">GenAI Knowledge Hub</h4>
-                    <p class="text-slate-400 mb-6">Cross-functional LLM application serving real-time queries for Underwriting and Claims departments. Built with FastAPI and OpenAI API.</p>
-                    <div class="flex gap-2">
-                        <span class="text-xs font-mono bg-slate-700 px-2 py-1 rounded">Python</span>
-                        <span class="text-xs font-mono bg-slate-700 px-2 py-1 rounded">FastAPI</span>
-                        <span class="text-xs font-mono bg-slate-700 px-2 py-1 rounded">Docker</span>
-                    </div>
-                </div>
-                <!-- Project 2 -->
-                <div class="p-8 rounded-2xl bg-slate-800 border border-slate-700 hover:border-blue-500 transition">
-                    <i data-lucide="shield-alert" class="w-10 h-10 text-emerald-400 mb-6"></i>
-                    <h4 class="text-xl font-bold mb-3">Early Warning System</h4>
-                    <p class="text-slate-400 mb-6">Risk detection model with 74.5% precision. Significantly reduced manual review load for the Operations team.</p>
-                    <div class="flex gap-2">
-                        <span class="text-xs font-mono bg-slate-700 px-2 py-1 rounded">Scikit-Learn</span>
-                        <span class="text-xs font-mono bg-slate-700 px-2 py-1 rounded">Airflow</span>
-                        <span class="text-xs font-mono bg-slate-700 px-2 py-1 rounded">SQL</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="py-24 px-6">
-        <div class="max-w-5xl mx-auto">
-            <div class="grid md:grid-cols-2 gap-16">
-                <div>
-                    <h3 class="text-3xl font-bold mb-8">Technical Toolkit</h3>
-                    <div class="space-y-6">
-                        <div>
-                            <p class="font-bold mb-3">Programming & Data</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">Python</span>
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">SQL</span>
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">Pandas/NumPy</span>
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">R</span>
-                            </div>
-                        </div>
-                        <div>
-                            <p class="font-bold mb-3">Visualization & BI</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">Power BI</span>
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">Tableau</span>
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">Streamlit</span>
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">Grafana</span>
-                            </div>
-                        </div>
-                        <div>
-                            <p class="font-bold mb-3">Infrastructure & AI</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">Docker</span>
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">Airflow</span>
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">OpenAI API</span>
-                                <span class="bg-white border border-slate-200 px-3 py-1 rounded-full text-sm">Jenkins</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="bg-blue-50 p-8 rounded-3xl border border-blue-100">
-                    <h3 class="text-2xl font-bold mb-6 text-blue-900">AI Ambassador</h3>
-                    <p class="text-blue-800 mb-6">Actively driving AI literacy and adoption within Prudential Vietnam through workshops and knowledge sharing.</p>
-                    <ul class="space-y-4">
-                        <li class="flex gap-3">
-                            <i data-lucide="users" class="w-5 h-5 text-blue-600"></i>
-                            <span class="text-sm">Led "AI Fundamentals" and "A/B Testing" training sessions for 200+ employees.</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <i data-lucide="globe" class="w-5 h-5 text-blue-600"></i>
-                            <span class="text-sm">Representing Prudential VN in regional AI community forums.</span>
-                        </li>
-                    </ul>
-                    <div class="mt-8 pt-8 border-t border-blue-200">
-                        <p class="text-xs uppercase tracking-widest text-blue-500 font-bold mb-2">Education</p>
-                        <p class="font-bold text-blue-900">BSc Data Science & Business Analytics</p>
-                        <p class="text-blue-700">University of London (First Class Honours)</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-12 border-t border-slate-200 bg-white">
-        <div class="max-w-5xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-            <p class="text-slate-500 text-sm">© 2026 Nguyen Dinh Khoi. Built for high-performance analytics.</p>
-            <div class="flex space-x-6">
-                <a href="https://www.linkedin.com/in/kn02" class="text-slate-400 hover:text-[#0077b5] transition-colors"><i data-lucide="linkedin"></i></a>
-                <a href="mailto:khoind2601@gmail.com" class="text-slate-400 hover:text-blue-600 transition-colors"><i data-lucide="mail"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // Ensure icons are created after DOM is fully loaded
-        window.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
-        });
-    </script>
+  <section id="contact" tabindex="-1">
+    <div class="wrap">
+      <div>
+        <h2>Come and say hi.</h2>
+        <p class="row">
+          <a class="go" href="https://www.linkedin.com/in/kn02" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="ghost" href="mailto:khoind2601@gmail.com">Email</a>
+          <a class="ghost" href="nguyendinhkhoi_cv.pdf" download>Download CV</a>
+        </p>
+        <p class="small">© 2026 Nguyen Dinh Khoi</p>
+      </div>
+      <img src="pictures/tiger-ride.webp" alt="Khoi riding a tiger" width="1000" height="1037" loading="lazy">
+    </div>
+  </section>
+</div>
+</main>
 </body>
 </html>
